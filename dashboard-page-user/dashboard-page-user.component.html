@@ -1,0 +1,72 @@
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="header">
+    <h1>Month’s Best Sellers</h1>
+    <button class="order-now-btn" (click)="goToCart()">ORDER NOW</button>
+  </div>
+
+  <!-- Products Section -->
+  <div class="products-grid">
+    <div *ngFor="let product of products" class="product-card">
+      <img [src]="'data:image/jpeg;base64,' + product.image" alt="{{ product.product_name }}" />
+      <h3>{{ product.product_name }}</h3>
+      <p>₱{{ product.price }}</p>
+      <button (click)="addToCart(product)">Order Now</button>
+    </div>
+  </div>
+
+  <!-- About Us / Links / Footer -->
+  <footer class="site-footer">
+    <div class="footer-columns">
+      <!-- Column 1 -->
+      <div>
+        <h4>About Us</h4>
+        <ul>
+          <li><a href="#">News</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Contact Us</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 2 -->
+      <div>
+        <h4>In-store Menu</h4>
+        <ul>
+          <li><a href="#">Store Locator</a></li>
+          <li><a href="#">Franchising</a></li>
+        </ul>
+      </div>
+
+      <!-- Column 3 -->
+      <div>
+        <h4>ORDER NOW</h4>
+        <p>FoodPanda • GrabFood</p>
+      </div>
+
+      <!-- Column 4 -->
+      <div>
+        <h4>SIGN UP FOR UPDATES</h4>
+        <p>Promotions, new products, and exclusive sales delivered straight to your inbox.</p>
+        <div class="subscribe-form">
+          <input type="email" placeholder="Your email address" [(ngModel)]="email" />
+          <button (click)="subscribe()">Subscribe</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Social Links -->
+    <div class="social-links">
+      <a href="#"><i class="fa fa-facebook"></i></a>
+      <a href="#"><i class="fa fa-twitter"></i></a>
+      <a href="#"><i class="fa fa-instagram"></i></a>
+    </div>
+
+    <p class="copyright">
+      © 2024 Coffee Shop. All rights reserved.
+    </p>
+  </footer>
+
+  <!-- Floating Order Now Button -->
+  <button class="floating-order-now" (click)="goToCart()">ORDER NOW</button>
+</div>

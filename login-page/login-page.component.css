@@ -1,0 +1,583 @@
+/* ================= NAVBAR ================= */
+.login-container { 
+  margin: 0px !important; 
+  padding: 0px !important;
+  background-color: #fff;
+  left: 0;
+  top: 0;  
+  position: absolute;
+
+  /* ⭐ Same look — but gradients optimized */
+  background:
+    /* lighter speckle replacement (non-repeating) */
+    linear-gradient(
+      45deg,
+      rgba(0,0,0,0.02) 25%,
+      transparent 25%,
+      transparent 75%,
+      rgba(0,0,0,0.02) 75%
+    ),
+    /* subtle vertical gradient */
+    linear-gradient(
+      to bottom,
+      #f7f5ef 0%,
+      #f3f0e6 40%,
+      #efeae0 100%
+    ),
+    /* optimized ambient lighting (single radial per side) */
+    radial-gradient(circle at top left, rgba(30,57,50,0.10), transparent 65%),
+    radial-gradient(circle at bottom right, rgba(30,57,50,0.08), transparent 65%);
+
+  background-size: 12px 12px; /* replaces repeating-linear-gradient cheaply */
+
+  /* helps the browser render faster */
+  will-change: opacity, transform;
+}
+
+/* ⭐ Coffee-ring effect (NO blur, lighter size) */
+.login-container::before {
+  content: "";
+  position: absolute;
+  top: 50px;
+  left: 40px;
+  width: 150px;   /* slightly reduced for performance */
+  height: 150px;
+  border: 5px solid rgba(120, 80, 45, 0.22);
+  border-radius: 50%;
+  transform: rotate(-8deg);
+  opacity: 0.25;
+  /* removed blur (big lag source) */
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* ⭐ Ink smudge optimized */
+.login-container::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 150px;    /* reduced size improves scroll speed */
+  height: 150px;
+
+  background: radial-gradient(
+    circle at bottom right,
+    rgba(30,57,50,0.25),
+    rgba(30,57,50,0.12) 40%,
+    transparent 70%
+  );
+
+  opacity: 0.40;
+  pointer-events: none;
+
+  will-change: opacity;
+}
+
+
+
+.top-nav {
+  width: 100%;
+  padding: 1rem 2rem;
+  background: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  left: 0;
+  z-index: 9999;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+}
+
+.nav-logo {
+  height: 42px;
+}
+
+.nav-center  {
+  margin: 0 1rem;
+  font-weight: 600;
+  color: #333;
+  text-decoration: none;
+}
+
+.nav-login-btn {
+  background: #006241;
+  color: #fff;
+  padding: 8px 18px;
+  border-radius: 50px;
+  border: none;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* Close Button */
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 25px;
+  background: transparent;
+  border: none;
+  font-size: 1.2rem;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.close-button:hover {
+  transform: scale(1.2);
+  color: white; /* optional hover color */
+}
+
+
+.signup-modal { border-radius: 12px; padding: 2rem; width: 90%; height: 70%; max-width: 450px; box-shadow: 0 8px 30px rgba(0, 0, 0, 0.3); z-index: 1000000; }
+.signup-modal-backdrop { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.5); display: flex; justify-content: center; align-items: center; z-index: 100000000; }
+/* ================= HERO SECTION ================= */
+.hero-section {
+  width: 100%;
+  /* margin-left: -50px !important; */
+  margin-top: -25px !important;
+  margin-bottom: 20px;
+  height: 70vh;
+  position: relative;
+  /* display: flex;
+  justify-content: center;
+  align-items: center; */
+  object-fit: cover;
+  overflow: hidden;
+}
+
+.hero-bg {
+  /* width: 100%; */
+  height: 100%;
+  object-fit: cover;
+  width: 200%;
+}
+
+.hero-overlay {
+  position: absolute;
+  text-align: center;
+}
+
+.hero-title {
+  font-size: 5rem;
+  font-weight: 800;
+  color: #fff;
+}
+
+.hero-title span {
+  color: #ffc300;
+}
+
+/* ================= PROMO SECTION ================= */
+.promo-section {
+  padding: 5rem 2rem;
+  /* background: #fff; */
+}
+
+.promo-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: start;
+}
+
+.promo-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+/* Image styling */
+.promo-image-wrapper {
+  width: 100%;
+  height: 450px;
+  overflow: hidden;
+  border-radius: 20px;
+  box-shadow: 0px 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.promo-image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s ease;
+}
+
+/* Subtle zoom on hover */
+.promo-image-wrapper:hover img {
+  transform: scale(1.05);
+}
+
+/* Text styling */
+.promo-text {
+  margin-top: 1.5rem;
+  max-width: 90%;
+}
+
+.promo-section h3 {
+  font-size: 2rem;
+  font-weight: 800;
+  color: #006241; /* Starbucks green */
+  margin-bottom: 0.8rem;
+  letter-spacing: -0.5px;
+}
+
+.promo-section p {
+  color: #444;
+  font-size: 1.05rem;
+  line-height: 1.6;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .promo-image-wrapper {
+    height: 380px;
+  }
+
+  .promo-section h3 {
+    font-size: 1.7rem;
+  }
+}
+
+@media (max-width: 600px) {
+  .promo-section {
+    padding: 3rem 1rem;
+  }
+
+  .promo-image-wrapper {
+    height: 300px;
+  }
+
+  .promo-section h3 {
+    font-size: 1.5rem;
+  }
+
+  .promo-section p {
+    font-size: 0.95rem;
+  }
+}
+
+
+/* ================= GLASSY LOGIN MODAL ================= */
+.glass-modal-backdrop {
+  position: absolute;
+  top: 10%;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 10000;
+}
+
+.glass-modal {
+  width: 360px;
+    position: absolute;
+  top: 10%;
+  padding: 2rem;
+  background: rgba(255,255,255,0.18);
+  border-radius: 16px;
+  backdrop-filter: blur(14px);
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  color: white;
+  text-align: center;
+}
+
+.glass-modal input {
+  width: 100%;
+  padding: 0.75rem;
+  margin-bottom: 0.8rem;
+  border-radius: 10px;
+  border: 1px solid rgba(255,255,255,0.3);
+  background: rgba(255,255,255,0.2);
+  color: #fff;
+}
+
+.modal-btn {
+  width: 100%;
+  border-radius: 50px;
+  background: #006241;
+  color:white;
+  padding: 10px;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+}
+
+.error small {
+  color: #ff4d4f;
+}
+
+/* ================= ABOUT ================= */
+.about-us-section {
+  background: url('/images/coffee-bg.jpg') center/cover no-repeat;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.info-grid {
+  display: flex;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.info-box {
+  padding: 1.5rem;
+  background: rgba(255,255,255,0.15);
+  border-radius: 12px;
+  min-width: 220px;
+}
+
+/* ================= SOCIAL FOOTER ================= */
+.social-footer {
+  padding: 2rem 0;
+  text-align: center;
+  /* background: #ffffff; */
+  margin-top: 2rem;
+}
+
+.social-container {
+  display: flex;
+  justify-content: center;
+  gap: 2rem;
+}
+
+.social-icon {
+  width: 40px;
+  height: 40px;
+  color: #006241; /* Starbucks green */
+  transition: 0.3s ease;
+}
+
+.social-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+.social-icon:hover {
+  color: #ffc300; /* Gold highlight on hover */
+  transform: scale(1.15);
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+  .social-container {
+    gap: 1.2rem;
+  }
+  .social-icon {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+
+/* ================= CAROUSEL ================= */
+.carousel-section {
+  width: 100%;
+  overflow: hidden;
+  padding: 20px 0;
+  position: relative;
+
+  display: flex;
+  justify-content: center;  /* centers the carousel */
+}
+
+.carousel-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;       /* enable manual scrolling */
+  scroll-snap-type: x mandatory;
+  padding-bottom: 10px;
+
+  /* center the whole track */
+  width: fit-content;
+  max-width: 90%;         /* keep it centered and small */
+}
+
+.carousel-track::-webkit-scrollbar {
+  height: 8px;
+}
+
+.carousel-track::-webkit-scrollbar-thumb {
+  background: #6b4f3b; /* coffee brown */
+  border-radius: 20px;
+}
+
+.carousel-track img {
+  width: 300px;
+  height: 180px;
+  object-fit: cover;
+  border-radius: 14px;
+  scroll-snap-align: center;
+  box-shadow: 2px 3px 8px rgba(30, 57, 50, 0.25);
+  transition: transform 0.3s ease;
+}
+
+.carousel-track img:hover {
+  transform: scale(1.04);
+}
+
+
+/* OPTIONAL: Smooth controlled animation */
+@keyframes slideCarousel {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%); /* adjust depending how many images */
+  }
+}
+
+
+@keyframes slideCarousel {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+
+  .promo-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .glass-modal {
+    width: 90%;
+  }
+}
+
+/* --------------------------------------------------
+   ⭐ GLOBAL MOBILE FIXES (No removals)
+-------------------------------------------------- */
+@media (max-width: 768px) {
+
+  /* Prevent horizontal scroll on whole site */
+  body, html, .login-container {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+
+  /* HERO IMAGE — prevent overflow */
+  .hero-bg {
+    width: 100% !important;
+    object-fit: cover;
+  }
+
+  .hero-section {
+    height: 45vh !important;
+  }
+
+  .hero-title {
+    font-size: 2.2rem !important;
+    padding: 0 10px;
+  }
+
+  /* PROMO SECTION FIX */
+  .promo-grid {
+    grid-template-columns: 1fr !important;
+    gap: 2rem;
+  }
+
+  .promo-image-wrapper {
+    height: 240px !important;
+  }
+
+  .promo-text {
+    font-size: 1rem;
+  }
+
+  /* NAVBAR FIX */
+  .top-nav {
+    padding: 0.8rem 1rem !important;
+  }
+
+  .nav-center {
+    margin: 0 0.5rem !important;
+  }
+
+  /* GLASS MODAL */
+  .glass-modal {
+    width: 92% !important;
+    padding: 1.4rem !important;
+  }
+
+  /* CAROUSEL FIX */
+  .carousel-track {
+    max-width: 100% !important;
+    padding-left: 10px;
+    padding-right: 10px;
+    gap: 12px !important;
+  }
+
+  .carousel-track img {
+    width: 220px !important;
+    height: 150px !important;
+  }
+
+  /* ABOUT US SECTION FIX */
+  .about-us-section {
+    background-position: center !important;
+    padding: 3rem 1rem !important;
+  }
+
+  .info-grid {
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+  
+}
+
+
+/* --------------------------------------------------
+   ⭐ SMALL MOBILE (under 480px)
+-------------------------------------------------- */
+@media (max-width: 480px) {
+
+  .hero-title {
+    font-size: 1.8rem !important;
+  }
+
+  .promo-section h3 {
+    font-size: 1.4rem !important;
+  }
+
+  .promo-section p {
+    font-size: 0.9rem !important;
+  }
+
+  .carousel-track img {
+    width: 180px !important;
+    height: 120px !important;
+  }
+
+  .top-nav {
+    padding: 0.6rem !important;
+  }
+
+  .nav-login-btn {
+    padding: 6px 14px !important;
+    font-size: 0.9rem !important;
+  }
+
+  .glass-modal {
+    width: 95% !important;
+    top: 10%;
+    position: absolute;
+  }
+
+
+}
+

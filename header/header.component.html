@@ -1,0 +1,83 @@
+<div class="top-bar"
+      *ngIf="isLoggedIn">
+  <div class="d-flex align-items-center">
+    <!-- Hamburger icon (mobile only) -->
+    <fa-icon 
+      [icon]="faBars" 
+      class="profile-icon mobile-only"
+      (click)="toggleSidebar()">
+    </fa-icon>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+<div class="sidebar bg-light shadow-sm text-center"
+     [class.show-sidebar]="sidebarVisible"
+     [class.hidden-sidebar]="!sidebarVisible">
+  <span class="navbar-brand">kapanimpla</span>
+
+  <ul class="nav nav-pills flex-column">
+    <li class="nav-item mb-2">
+      <a class="nav-link" routerLink="/dashboard" routerLinkActive="active">Menu</a>
+    </li>
+
+    <!-- ADMIN LINKS -->
+    <ng-container *ngIf="role === 'Admin' || role === 'Staff'">
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/orders-page-admin" routerLinkActive="active">Orders</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/user-management-admin" routerLinkActive="active">User Management</a>
+      </li>
+      <!-- <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/product-menu-admin" routerLinkActive="active">Menu</a>
+      </li> -->
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/menu-page-admin" routerLinkActive="active">Menu Management</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/inventory-page-admin" routerLinkActive="active">Inventory Management</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/sales-analytics-admin" routerLinkActive="active">Sales Analytics</a>
+      </li>
+
+      <li class="nav-item mb-2">
+        <a class="nav-link" (click)="logout()">Log Out</a>
+      </li>
+    </ng-container>
+
+    <!-- USER LINKS -->
+    <ng-container *ngIf="role === 'User'">
+      <!-- <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/dashboard-page-user" routerLinkActive="active">User Dashboard</a>
+      </li> -->
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/order-history-user" routerLinkActive="active">Orders</a>
+      </li> 
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/orders-page-user" routerLinkActive="active">Order Now</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link" routerLink="/user-feedback" routerLinkActive="active">Feedback</a>
+      </li>
+      <li class="nav-item mb-2">
+        <a class="nav-link" (click)="logout()">Log Out</a>
+      </li>
+    </ng-container>
+  </ul>
+</div>
+
+<!-- Logout Confirmation Modal -->
+<div class="logout-backdrop" *ngIf="showLogoutConfirm">
+  <div class="logout-modal modern-modal animate-in">
+    <h2>Logout?</h2>
+    <p>Are you sure you want to end your session?</p>
+
+    <div class="logout-buttons">
+      <button class="btn-confirm" (click)="confirmLogout()">Yes, Logout</button>
+      <button class="btn-cancel" (click)="cancelLogout()">Cancel</button>
+    </div>
+  </div>
+</div>
+

@@ -1,0 +1,365 @@
+/* Root container */
+.dashboard-container {
+  font-family: 'Poppins', sans-serif;
+  background: #f7f3ef; /* warm latte background */
+  color: #2e2b28;
+  min-height: 100vh;
+    border-radius: 16px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Header */
+.header {
+  color: #fff;
+  padding: 2rem 2rem;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px #006241;
+  background: linear-gradient(195deg, #7a5230, #006241);
+}
+
+.dashboard-title {
+  font-size: 1.9rem;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+}
+
+/* User Icon */
+.user-icon-btn {
+  background: #fff;
+  color: #5c4033;
+  border: none;
+  font-size: 1.3rem;
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+}
+.user-icon-btn:hover {
+  background: #f0e6df;
+}
+
+.user-profile-dropdown {
+  position: relative; /*  ensures .user-panel is placed relative to this container */
+  display: inline-block; /* keeps it tight around the icon */
+}
+
+.user-panel {
+  position: absolute;
+  top: 100%;   /* directly below the button */
+  right: 0;    /* aligned to the right edge of the container */
+  margin-top: 8px; /* optional spacing */
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  color: #2e2b28;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.2);
+  padding: 1.2rem;
+  width: 280px;
+  transition: all 0.3s ease;
+  z-index: 1000; /* make sure it sits on top */
+}
+
+/* Products Grid */
+.products-grid {
+  padding: 2rem;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center; /*  balances last row */
+  gap: 1.5rem;
+}
+
+.product-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+  flex: 0 1 220px;
+  padding: 1rem;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+.product-card:hover {
+  transform: translateY(-6px);
+}
+
+.product-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: contain;
+  margin-bottom: 0.8rem;
+}
+
+.product-name {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin-bottom: 0.4rem;
+}
+
+.product-price {
+  font-size: 1rem;
+  color: #5c4033;
+  margin-bottom: 1rem;
+}
+
+.order-btn {
+  background: #006241;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 25px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.order-btn:hover {
+  background: #3e2c23;
+  transform: translateY(-2px);
+}
+
+/* Footer */
+.site-footer {
+  background: #2e2b28;
+  color: #fff;
+  padding: 2rem 1.2rem;
+  border-radius: 18px 18px 0 0;
+}
+
+.footer-columns {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.site-footer h4 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin-bottom: 0.6rem;
+  color: #d4b08c;
+}
+
+.site-footer a {
+  color: #ddd;
+  font-size: 0.9rem;
+}
+.site-footer a:hover {
+  color: #fff;
+}
+
+/* Modal */
+/* .custom-modal {
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(14px);
+  border-radius: 18px;
+  padding: 1.5rem;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+  animation: fadeIn 0.3s ease-in-out;
+  z-index: 2000;
+} */
+ .custom-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 450px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+  z-index: 3000;
+  overflow-y: auto;
+  max-height: 90vh; /* prevents it from overflowing the screen on mobile */
+}
+
+
+/* Floating Order Now Button */
+.floating-order-now {
+  background: linear-gradient(135deg, #5c4033, #7a5230);
+  border-radius: 50px;
+  padding: 12px 20px;
+  font-size: 1rem;
+}
+.floating-order-now:hover {
+  background: #3e2c23;
+}
+
+.promo-panel {
+  background: linear-gradient(135deg, #a47148, #5c4033);
+  color: black;
+  padding: 1.5rem;
+  border-radius: 18px;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.2);
+  transition: all .3s ease;
+  overflow: hidden;
+  max-height: 1000px; /* enough to fit content */
+  opacity: 1;
+}
+
+.promo-panel.hidden {
+  opacity: 0;
+  max-height: 0;
+  padding: 0 1.5rem; /* keep horizontal padding */
+  margin: 0;
+}
+
+.promo-title {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #fff;
+  margin: 0 0 0.4rem 0;
+}
+
+.promo-text {
+  font-size: 1rem;
+  color: #fff;
+  margin: 0;
+}
+
+/* Center the switch inline */
+.promo-switch {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end; /* keep it left-aligned */
+  padding-left: 0; /* remove Bootstrap's padding */
+}
+
+/* Customize the switch size */
+.promo-switch .form-check-input {
+  width: 3rem;   /* make switch wider */
+  height: 1.5rem;
+  cursor: pointer;
+}
+
+/* Change switch ON color */
+.promo-switch .form-check-input:checked {
+  background-color: #006241; /* your coffee green */
+  border-color: #006241;
+}
+
+/* Remove unwanted default shadow */
+.promo-switch .form-check-input:focus {
+  box-shadow: none;
+}
+.user-profile-fixed {
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1100;          /* above header & content */
+}
+
+.product-card.disabled {
+  opacity: 0.5;
+  filter: grayscale(100%);
+}
+
+.product-card.disabled .order-btn {
+  pointer-events: none;    /* prevents click */
+  opacity: 0.6;            /* visually disabled */
+  cursor: not-allowed;
+}
+
+/* Toast container animation */
+.toast-container {
+  animation: slideIn 0.6s ease-out;
+}
+
+/* Modern toast styling */
+.custom-toast {
+  backdrop-filter: blur(12px);
+  background: rgba(255, 193, 7, 0.35) !important; /* soft yellow glass */
+  min-width: 550px;       /* Adjust as needed */
+  max-width: 650px; 
+  border-radius: 16px !important;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0px 8px 25px rgba(0, 0, 0, 0.25) !important;
+  overflow: hidden;
+}
+
+/* Toast header modern look */
+.custom-toast .toast-header {
+  background: rgba(255, 193, 7, 0.45);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+  font-weight: 600;
+  color: #5a3b00;
+}
+
+/* Table styling */
+.custom-toast table {
+  background: transparent !important;
+}
+
+.custom-toast table thead th {
+  color: #5a3b00;
+  font-weight: 600;
+}
+
+.custom-toast td {
+  color: #3d2a00;
+}
+
+.custom-toast td,
+.custom-toast th {
+  white-space: nowrap;
+}
+
+/* Smooth slide-in animation */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(30px) translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0) translateY(0);
+  }
+}
+
+/* Close button styling */
+.custom-toast .btn-close {
+  filter: brightness(0.3);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .dashboard-title {
+    font-size: 1.5rem;
+    text-align: center;
+  }
+  .main-container{
+    position: absolute;
+    margin: 1rem;
+    left: 0;
+  } 
+
+  .products-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  .product-card img {
+    height: 120px;
+  }
+
+  .footer-columns {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+   .user-profile-fixed {
+    top: 0.75rem;
+    right: 0.75rem;
+  }
+  .user-panel {
+    width: 90vw;          /* panel scales nicely on mobile */
+    max-width: 320px;
+  }
+
+  .custom-modal {
+    width: 95%;
+    padding: 1rem;
+    max-height: 85vh;
+  }
+}

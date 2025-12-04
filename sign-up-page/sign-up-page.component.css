@@ -1,0 +1,154 @@
+/* Backdrop */
+.signup-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.65);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: auto;
+  z-index: 9999;
+}
+
+/* Modal box */
+.signup-modal {
+  background: #fff;
+  position: absolute;
+  top: 5%;
+  border-radius: 16px;
+  padding: 1.5rem;
+  height: auto;
+  width: 100%;
+  max-width: 380px; /* smaller width */
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+  animation: fadeInUp 0.35s ease;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+}
+
+/* Heading */
+.signup-modal h2 {
+  font-size: 1.6rem; /* smaller title */
+  font-weight: 700;
+  color: #3f51b5;
+  margin-bottom: 1rem;
+}
+
+/* Labels */
+.signup-modal label {
+  font-weight: 500;
+  font-size: 0.85rem; /* smaller label */
+  color: #444;
+  display: block;
+  text-align: left;
+  margin-bottom: 0.3rem;
+}
+
+/* Inputs */
+.signup-modal input {
+  width: 100%;
+  padding: 0.6rem; /* smaller padding */
+  border: 1.3px solid #ddd;
+  border-radius: 8px; /* slightly smaller radius */
+  font-size: 0.95rem;
+  margin-bottom: 0.6rem;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+  background: #fafafa;
+}
+
+.signup-modal input:focus {
+  border-color: #3f51b5;
+  box-shadow: 0 0 6px rgba(63, 81, 181, 0.3);
+  outline: none;
+}
+
+/* Validation error border */
+.signup-modal input.ng-invalid.ng-touched {
+  border-color: #e53935;
+}
+
+/* Error message */
+.error-text {
+  color: #e53935;
+  font-size: 0.75rem;
+  text-align: left;
+  margin-top: -0.4rem;
+  margin-bottom: 0.6rem;
+}
+
+/* Button */
+.signup-modal button.btn-primary {
+  width: 100%;
+  padding: 0.7rem; /* smaller height */
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  background: linear-gradient(135deg, #3f51b5, #5a55ae);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.signup-modal button.btn-primary:hover:enabled {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(63, 81, 181, 0.3);
+}
+
+.signup-modal button.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Link text */
+.signup-modal p {
+  margin-top: 0.8rem;
+  font-size: 0.85rem;
+  color: #555;
+}
+
+.signup-modal p a {
+  color: #3f51b5;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.signup-modal p a:hover {
+  text-decoration: underline;
+}
+
+/* Animation */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Mobile responsive */
+@media (max-width: 480px) {
+  .signup-modal {
+    margin: 1rem;
+    padding: 1.2rem;
+    position: absolute;
+    top: 5%;
+  }
+
+  .signup-modal h2 {
+    font-size: 1.4rem;
+  }
+
+  .signup-modal input {
+    padding: 0.55rem;
+    font-size: 0.9rem;
+  }
+
+  .signup-modal button.btn-primary {
+    padding: 0.65rem;
+    font-size: 0.9rem;
+  }
+}

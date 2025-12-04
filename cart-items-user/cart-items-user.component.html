@@ -1,0 +1,87 @@
+<div class="modal-overlay" (click)="closeModal()"></div>
+
+<div class="modal-content cart-modal">
+  <div class="button-container">
+    <button class="close-button" (click)="closeModal()">X</button>
+  </div>
+
+  <div class="cart-container" *ngIf="cartItems.length > 0; else noItems">
+
+    <!-- Loop through each cart item -->
+    <div *ngFor="let item of cartItems" class="cart-item-block">
+
+  <!-- Clickable area to toggle addons -->
+  <div class="cart-item clickable" (click)="toggleAddons(item.cart_item_id)">
+    <div class="item-image">
+      <img [src]="'data:image/jpeg;base64,' + item.image" alt="{{ item.product_name }}" />
+    </div>
+    <div class="item-details">
+      <h4>{{ item.product_name }}</h4>
+      <div class="item-actions">
+        <span class="price">₱{{ (item.price || 0) | number:'1.2-2' }}</span>
+        <div class="quantity-control">
+          <button *ngIf="item.quantity > 1" (click)="decreaseQuantity(item); $event.stopPropagation()">Remove</button>
+          <button *ngIf="item.quantity === 1" (click)="deleteCartItem(item); $event.stopPropagation()">
+            Remove
+          </button>
+          <span>{{ item.quantity }}</span>
+          <button (click)="increaseQuantity(item); $event.stopPropagation()">Add</button>
+        </div>
+
+         <button 
+            class="toggle-addons-btn"
+            (click)="toggleAddons(item.cart_item_id); $event.stopPropagation()">
+            <fa-icon 
+              [icon]="isExpanded(item.cart_item_id) ? faChevronUp : faChevronDown">
+            </fa-icon>
+          </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toggle Add-on Details -->
+  <!-- <div *ngIf="isExpanded(item.cart_item_id) && item.selected_addons?.length" class="addon-breakdown">
+    <div *ngFor="let addon of item.selected_addons" class="addon-row">
+      <span>+ {{ addon.name }}</span>
+      <span>₱{{ addon.price * item.quantity }}</span>
+    </div>
+  </div> -->
+
+  <div class="edit-addons d-flex justify-content-center align-items-center" *ngIf="isExpanded(item.cart_item_id)">
+  <button (click)="openCustomization(item); $event.stopPropagation()">
+    Edit
+  </button>
+</div>
+
+</div>
+
+
+    <!-- Subtotal for all items -->
+    <div class="cart-summary">
+      <div class="summary-row total">
+        <span>Total</span>
+        <span>₱{{ subtotal.toFixed(2) }}</span>
+      </div>
+    </div>
+
+    <button class="checkout-btn" (click)="proceedToCheckout()">Proceed to Checkout</button>
+  </div>
+
+  <ng-template #noItems>
+    <p class="empty-cart">Your cart is empty.</p>
+  </ng-template>
+</div>
+
+
+<div *ngIf="showCustomizationModal" class="customization-overlay">
+  <div class="customization-modal">
+  <app-order-customization-user
+  *ngIf="showCustomizationModal"
+  [cartItem]="selectedCartItem"
+  (close)="showCustomizationModal = false"
+  (save)="onCustomizationSave($event)"
+>
+</app-order-customization-user>
+  </div>
+</div>
+

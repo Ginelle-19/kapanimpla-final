@@ -1,0 +1,22 @@
+<!-- Page Header -->
+<h2 class="products-header">Our Products</h2>
+
+<!-- Product Grid -->
+<div class="product-grid">
+  <div class="product-card" *ngFor="let item of menuItems">
+
+    <img *ngIf="item.image"
+         [src]="'data:image/jpeg;base64,' + item.image"
+         alt="{{ item.product_name }}"
+         class="product-image" />
+
+    <div class="product-info">
+      <h3 class="product-title">{{ item.product_name }}</h3>
+      <p class="product-description">{{ item.description }}</p>
+
+      <div class="price-tag" *ngIf="item.price">
+        ${{ item.price }}
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,214 @@
+/* Container for the whole page */
+.orders-admin-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: auto;
+  font-family: 'Poppins', sans-serif;
+}
+
+/* Page Title */
+.orders-admin-container h1 {
+  text-align: center;
+  font-size: 2rem;
+  font-weight: 600;
+  color: #333;
+  margin-bottom: 25px;
+}
+
+/* Table Styles */
+.orders-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.orders-table thead {
+  background-color: #006241;
+  color: #fff;
+}
+
+.orders-table th,
+.orders-table td {
+  padding: 12px 15px;
+  text-align: left;
+  font-size: 0.95rem;
+}
+
+.orders-table tbody tr {
+  border-bottom: 1px solid #eaeaea;
+}
+
+.orders-table tbody tr:hover {
+  background-color: #f9f9f9;
+  transition: background-color 0.2s ease-in-out;
+}
+
+/* Status Badges */
+.completed {
+  background-color: #28a745;
+  color: white;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.pending {
+  background-color: #C9A66B;
+  color: #212529;
+  font-size: 0.85rem;
+  padding: 4px 10px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+/* Buttons inside table */
+.orders-table td button {
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+  margin-right: 10px; /* Add space between buttons */
+}
+
+.orders-table td button:last-child {
+  margin-right: 0; /* No margin on the last button */
+}
+
+.orders-table td button:first-child {
+  background-color: #7A7A7A; /* Teal for View Order */
+  color: #fff;
+}
+
+.orders-table td button:first-child:hover {
+  background-color: #138496;
+}
+
+.orders-table td button:last-child {
+  background-color: #4D7467; /* Green for Mark Completed */
+  color: #fff;
+}
+
+.orders-table td button:last-child:hover {
+  background-color: #1e7e34;
+}
+
+/* Modal Styles */
+.modal {
+  position: fixed;
+  z-index: 1050;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  overflow: auto;
+  background-color: rgba(0,0,0,0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background-color: #fff;
+  padding: 25px;
+  border-radius: 10px;
+  width: 600px;
+  max-height: 80%;
+  overflow-y: auto;
+  box-shadow: 0px 5px 15px rgba(0,0,0,0.3);
+}
+
+.modal-content .close {
+  float: right;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #aaa;
+}
+
+.modal-content .close:hover {
+  color: #000;
+}
+
+.order-item {
+  display: flex;
+  align-items: flex-start;
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.item-details img {
+  width: 60px;
+  height: 60px;
+  object-fit: cover;
+  margin-right: 15px;
+  border-radius: 6px;
+}
+
+.item-details h4 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.addons {
+  margin-top: 10px;
+  margin-left: 75px;
+}
+
+.addons h5 {
+  margin: 5px 0;
+  font-weight: 500;
+}
+
+.addons ul {
+  margin: 0;
+  padding-left: 20px;
+  list-style: disc;
+  color: #555;
+}
+
+.orders-admin-container .qr-button {
+  margin-top: 20px;
+  border: none;
+  border-radius: 20px;
+  padding: 6px 16px;
+  background-color: #C9A66B;
+  color: #212529;
+  font-size: 0.85rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease-in-out;
+}
+
+/* Header text */
+.products-header {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1.5rem 1.5rem 0.5rem;
+  color: #2d3748;
+}
+
+
+/* Responsive Styles */
+@media (max-width: 768px) {
+  .orders-admin-container {
+    padding: 10px;
+  }
+  .orders-table th, .orders-table td {
+    font-size: 0.85rem;
+    padding: 10px;
+  }
+  .orders-table td button {
+    margin-bottom: 6px;
+    display: block;
+    width: 100%;
+  }
+  .modal-content {
+    width: 90%;
+  }
+}

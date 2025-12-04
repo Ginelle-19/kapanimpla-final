@@ -1,0 +1,228 @@
+/* TOP BAR */
+.top-bar {
+  height: 60px;
+  border-bottom: 1px solid #e0e0e0;
+  display: flex;
+  border: none;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 1rem;
+  z-index: 1050;
+  position: sticky;
+  top: 0;
+}
+.brand-text { 
+  font-size: 1.2rem; 
+  font-weight: 600; 
+  color: #333; 
+  font-family: 'Poppins', sans-serif; 
+}
+.menu-icon { 
+  font-size: 1.6rem; 
+  cursor: pointer; 
+  color: #007bff; 
+}
+
+/* SIDEBAR */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  background-color: #f8f9fa;
+  width: 250px;
+  padding: 1rem 0;
+  box-shadow: 2px 0 8px rgba(0, 0, 0, 0.1);
+  z-index: 2000; /* ✅ Higher than .top-bar */
+  transition: transform 0.3s ease-in-out;
+  overflow-y: auto; /* ✅ ensures links scroll if too many */
+}
+
+/* When toggled open (mobile) */
+.sidebar.show-sidebar {
+  transform: translateX(0);
+}
+
+.sidebar .navbar-brand {
+  font-size: 1.4rem;
+  font-weight: 900;
+  color: #006241;
+  text-align: center;
+  display: block;
+}
+
+.nav-link {
+  color: #495057;
+  border-radius: 10px;
+  padding: 0.5rem 1rem;
+  transition: all 0.2s;
+}
+
+.nav-link:hover {
+  background-color: #e9ecef;
+  color:#006241;;
+}
+
+.nav-link.active {
+  background-color:#006241;
+  width: 100%;
+  color: #fff;
+}
+
+.profile-icon {
+  font-size: 1.8rem;
+  cursor: pointer;
+  color: #495057;
+  margin-left: auto;
+  display: none; /* hidden by default */
+}
+
+/* Backdrop blur & fade */
+.logout-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(4px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2147483647;
+  animation: fadeIn 0.25s ease-in-out;
+}
+
+/* Modal container */
+.logout-modal {
+  background: #ffffff;
+  padding: 25px 30px;
+  border-radius: 16px;
+  max-width: 360px;
+  text-align: center;
+  box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.15);
+  transform: translateY(-10px);
+  opacity: 0;
+  animation: slideUpFade 0.3s ease forwards;
+}
+
+/* Modern heading */
+.logout-modal h2 {
+  font-size: 22px;
+  margin-bottom: 10px;
+  font-weight: 600;
+}
+
+.logout-modal p {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+/* Buttons */
+.logout-buttons {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.btn-confirm {
+  flex: 1;
+  background: #e11d48;
+  border: none;
+  color: white;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-confirm:hover {
+  background: #be123c;
+}
+
+.btn-cancel {
+  flex: 1;
+  background: #e5e7eb;
+  border: none;
+  padding: 10px 0;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.btn-cancel:hover {
+  background: #d1d5db;
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideUpFade {
+  0% { transform: translateY(20px); opacity: 0; }
+  100% { transform: translateY(0); opacity: 1; }
+}
+
+
+/* RESPONSIVENESS */
+@media (min-width: 768px) {
+  /* Sidebar always visible on desktop */
+  .sidebar {
+    transform: translateX(0) !important;
+  }
+}
+
+@media (max-width: 768px) {
+
+  .top-bar.shadow-sm{
+    width: 90px;
+    background: transparent;
+    border: none;
+  }
+  
+  .profile-icon.mobile-only {
+    background: transparent;
+    border: none;
+    display: inline-flex;
+    width: auto;
+    font-size: 1.6rem;
+    cursor: pointer;
+    color: #006241;
+    margin-right: 10px;
+    z-index: 9999;
+    padding: 10px;
+  }
+
+  .sidebar {
+    transform: translateY(-100%); /* hidden by default */
+    height: auto;
+    width: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 999;
+    transition: transform 0.3s ease-in-out;
+
+    /* ✨ Glassmorphism effect */
+    background: rgba(255, 255, 255, 0.15); 
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 32px rgba(0,0,0,1);
+  }
+
+  .sidebar.show-sidebar {
+    transform: translateX(0); /* slide in */
+  }
+
+  .nav{
+    padding-top: 20px;
+    align-items: center;
+  }
+}
+

@@ -1,0 +1,98 @@
+<div class="modal-overlay" (click)="closeModal()"></div>
+
+<div class="modal-content">
+    <div class="button-container"><button class="close-button" (click)="closeModal()">×</button></div>
+     
+<!-- <div class="product-container">
+  <img
+    [src]="'data:image/jpeg;base64,' + product.image"
+    class="modal-img"
+    alt="{{ product.product_name }}"
+  />
+  <div class="product-details">
+    <h2>{{ product.product_name }}</h2>
+    <p>{{ product.description }}</p>
+    <p>From ₱{{ product.price }}</p>
+  </div>
+</div> -->
+
+<div class="product-container">
+  <img
+    [src]="'data:image/jpeg;base64,' + (product?.image || cartItem?.image)"
+    class="modal-img"
+  />
+  <div class="product-details">
+<h2>{{ product?.product_name || cartItem?.product_name }}</h2>
+<p>{{ product?.description || cartItem?.description }}</p>
+<p>From ₱{{ product?.price || cartItem?.price }}</p>
+  </div>
+</div>
+
+  <!-- Customization options (static or dynamic) -->
+<!-- Group add-ons by category -->
+<!-- <div *ngFor="let category of categorizedAddOns" class="addon-category-box">
+  <h3 class="category-title">{{ category.category_name }}</h3>
+
+  <div *ngFor="let addOn of category.items" class="addon-item" [class.disabled]="addOn.soft_delete">
+    <label class="addon-label">
+      <input
+        type="radio"
+        name="{{ category.category_name }}"
+        [value]="addOn"
+        (change)="onAddOnSelect(category.category_name, addOn)"
+        [disabled]="addOn.soft_delete"
+        />
+      <span class="addon-name">{{ addOn.name }}</span>
+      <span class="addon-price">+₱{{ addOn.price }}</span>
+    </label>
+  </div>
+</div> -->
+
+<!-- <div *ngFor="let category of categorizedAddOns" class="addon-category-box">
+  <h3 class="category-title">{{ category.category_name }}</h3>
+
+  <div *ngFor="let addOn of category.items" class="addon-item" [class.disabled]="addOn.soft_delete">
+    <label class="addon-label">
+      <input
+        type="checkbox"
+        name="{{ category.category_name }}"
+        [value]="addOn"
+        (change)="onAddOnSelect(category.category_name, addOn)"
+        [disabled]="addOn.soft_delete"  
+      />
+      <span class="addon-name">{{ addOn.name }}</span>
+      <span class="addon-price">+₱{{ addOn.price }}</span>
+    </label>
+  </div>
+</div> -->
+
+<ng-container *ngFor="let category of categorizedAddOns">
+  <div *ngIf="category.category_name !== 'Pastries'" class="addon-category-box">
+    <h3 class="category-title">{{ category.category_name }}</h3>
+
+    <div *ngFor="let addon of category.items" class="addon-item" [class.disabled]="addon.soft_delete">
+      <label class="addon-label">
+        <input
+          type="checkbox"
+          [checked]="isAddOnSelected(addon)"
+          (change)="onAddOnSelect(category.category_name, addon, $event)"
+          [disabled]="addon.soft_delete"
+        />
+        <span class="addon-name">{{ addon.name }}</span>
+        <span class="addon-price">+₱{{ addon.price }}</span>
+      </label>
+    </div>
+  </div>
+</ng-container>
+
+
+
+
+
+
+  <!-- <button (click)="addToCart()">Add to Cart</button> -->
+
+<button (click)="cartItem ? saveEdit(cartItem) : addToCart()">
+  {{ cartItem ? 'Save Changes' : 'Add to Cart' }}
+</button>
+</div>

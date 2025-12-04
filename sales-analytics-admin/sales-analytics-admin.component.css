@@ -1,0 +1,82 @@
+/*  Summary Cards */
+.card {
+  border-radius: 10px;
+  transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-title {
+  font-weight: 600;
+  margin-bottom: 10px;
+}
+
+.card h3 {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+/*  Filter Buttons */
+.btn-outline-primary.active {
+  background-color: #006241;
+  color: #fff;
+}
+
+.btn-outline-primary {
+  border-radius: 50px;
+  padding: 6px 18px;
+  font-weight: 500;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.btn-outline-primary:hover {
+  background-color: #006241;
+  color: #fff;
+}
+
+/*  Charts */
+canvas {
+  max-height: 350px;
+}
+
+/*  Top Products List */
+.list-group-item {
+  font-size: 1rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.badge {
+  font-size: 0.9rem;
+  padding: 8px 12px;
+}
+
+h2 {
+  font-weight: 700;
+  color: #006241;
+}
+
+h5.card-title {
+  color: #495057;
+  font-weight: 600;
+}
+
+/*  Responsive Tweaks */
+@media (max-width: 768px) {
+  .card h3 {
+    font-size: 1.5rem;
+  }
+
+  canvas {
+    max-height: 250px;
+  }
+
+  .btn-outline-primary {
+    margin-bottom: 8px;
+    width: 100%;
+  }
+}

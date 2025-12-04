@@ -1,0 +1,232 @@
+/* Add Item Button */
+.add-item-container {
+  text-align: center;
+  margin: 2rem 0;
+}
+
+.add-btn {
+  background: linear-gradient(135deg, #3f51b5, #5a55ae);
+  color: #fff;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 30px;
+  font-size: 1rem;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(63, 81, 181, 0.3);
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.add-btn:hover {
+  background: linear-gradient(135deg, #5a55ae, #3f51b5);
+  transform: translateY(-2px);
+}
+
+/* Modal */
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.4);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.custom-modal {
+  background: #fff;
+  padding: 2rem;
+  border-radius: 12px;
+  width: 100%;
+  max-width: 450px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.modal-title {
+  margin-bottom: 1.2rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #3f51b5;
+}
+
+.modal-body input, select{
+  margin-bottom: 1rem;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.modal-body .form-check-input{
+  width: 10px;
+}
+
+.modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+}
+
+.save-btn {
+  background: #3f51b5;
+  color: #fff;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.save-btn:hover {
+  background: #5a55ae;
+}
+
+.cancel-btn {
+  background: #f1f1f1;
+  color: #333;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.cancel-btn:hover {
+  background: #e0e0e0;
+}
+
+/* Table */
+.table-container {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.custom-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.custom-table th,
+.custom-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.table thead th {
+  background-color: #006241 !important; /* coffee green */
+  color: white; /* make text stand out */
+}
+
+.custom-table th {
+  background: #006241;
+  color: white;
+  font-weight: 600;
+}
+
+.product-image {
+  width: 80px;
+  height: 80px;
+  border-radius: 8px;
+  object-fit: cover;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+.action-btn {
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.action-btn.edit {
+  background: #3f51b5;
+  color: #fff;
+}
+
+.action-btn.edit:hover {
+  background: #5a55ae;
+}
+
+.action-btn.delete {
+  background: #f44336;
+  color: #fff;
+  margin-left: 6px;
+}
+
+.action-btn.delete:hover {
+  background: #e53935;
+}
+
+/* Header text */
+.products-header {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1.5rem 1.5rem 0.5rem;
+  color: #2d3748;
+}
+
+/* Archive modal - bigger width for tables */
+.archive-modal {
+  max-width: 80vw;   /* make it wider */
+  width: auto;       /* let content define width */
+  overflow-x: auto;  /* allow horizontal scroll if needed */
+}
+
+/* Style the archive table */
+.archive-body {
+  max-height: 70vh;   /* allow vertical scrolling */
+  overflow-y: auto;
+}
+
+.archive-table th,
+.archive-table td {
+  white-space: nowrap;  /* prevent text wrapping */
+}
+
+/* Animations */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .custom-modal {
+    width: 90%;
+    padding: 1.5rem;
+  }
+
+  .custom-table th,
+  .custom-table td {
+    font-size: 0.9rem;
+    padding: 8px;
+  }
+
+  .product-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .add-btn {
+    width: 90%;
+    font-size: 0.95rem;
+  }
+}

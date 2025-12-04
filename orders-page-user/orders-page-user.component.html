@@ -1,0 +1,77 @@
+
+<div class="main-container">
+    <div class="category-filter d-flex flex-row flex-wrap justify-content-between mb-3">
+  <button
+    class="btn btn-outline-primary flex-fill mx-1 my-1"
+    [class.active]="!selectedCategory"
+    (click)="selectCategory()">
+    All
+  </button>
+
+  <button
+    *ngFor="let cat of categories"
+    class="btn btn-outline-primary flex-fill mx-1 my-1"
+    [class.active]="selectedCategory === cat.category_id"
+    (click)="selectCategory(cat.category_id)">
+    {{ cat.category_name }}
+  </button>
+</div>
+<div class="orders-container">
+  <div class="order-card" *ngFor="let item of menuItems" [class.disabled]="item.soft_delete">
+    <div class="order-info">
+      <h3 class="order-title">{{ item.product_name }}</h3>
+      <p class="order-price">₱{{ item.price }}</p>
+      <p class="order-description">{{ item.description }}</p>
+    </div>
+    <div class="order-image-wrapper">
+      <img
+        *ngIf="item.image"
+        [src]="'data:image/jpeg;base64,' + item.image"
+        alt="{{ item.product_name }}"
+        class="order-image"
+      />
+      <button class="add-btn" (click)="openCustomizationModal(item)" [disabled]="item.soft_delete">+</button>
+    </div>
+  </div>
+  </div>
+
+  <!--  Special Menu only if array has products -->
+  <div class="special-menu" *ngIf="specialProducts?.length">
+    <h4 class="special-header">✨ Special Menu ✨</h4>
+    <div class="special-card" *ngFor="let item of specialProducts" [class.disabled]="item.soft_delete">
+      <div class="order-info">
+        <h3 class="order-title">{{ item.product_name }}</h3>
+        <p class="order-price">₱140</p>
+        <p class="order-description">{{ item.description }}</p>
+      </div>
+      <div class="order-image-wrapper">
+        <img
+          *ngIf="item.image"
+          [src]="'data:image/jpeg;base64,' + item.image"
+          alt="{{ item.product_name }}"
+          class="order-image"
+        />
+        <button class="add-btn" (click)="openCustomizationModal(item)" [disabled]="item.soft_delete">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<!-- Modal Component -->
+<app-order-customization-user
+  *ngIf="showCustomizationModal"
+  [product]="selectedItem!"
+  (close)="closeCustomizationModal()">
+</app-order-customization-user>
+
+<!-- cart icon -->
+<button class="cart-icon-button" (click)="toggleCart()">
+  <fa-icon [icon]="faCart"></fa-icon>
+ <span class="cart-count-badge" *ngIf="cartCount > 0">{{ cartCount }}</span>
+</button>
+
+<!-- Cart Modal -->
+<app-cart-items-user *ngIf="showCart" (close)="closeCartModal()"></app-cart-items-user>
+
+

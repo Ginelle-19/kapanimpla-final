@@ -1,0 +1,145 @@
+/* Overlay */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(4px);
+  z-index: 1000;
+}
+
+/* Modal container */
+.modal-content {
+  position: fixed;
+  margin-bottom: 20rem;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 2rem;
+  width: 90%;
+  max-width: 500px;
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25);
+  z-index: 1001;
+  overflow-y: auto;
+  max-height: 90vh;
+  animation: fadeInScale 0.3s ease;
+}
+
+@keyframes fadeInScale {
+  from { opacity: 0; transform: translate(-50%, -50%) scale(0.9); }
+  to   { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Close button */
+.close-button {
+  position: absolute;
+  top: 12px;
+  right: 18px;
+  background: rgba(0, 0, 0, 0.05);
+  border: none;
+  font-size: 24px;
+  font-weight: bold;
+  color: #444;
+  border-radius: 50%;
+  width: 32px;
+  height: 32px;
+  line-height: 32px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.2s;
+}
+.close-button:hover {
+  background: rgba(0, 0, 0, 0.15);
+  transform: rotate(90deg);
+}
+
+/* Product header */
+.product-container {
+  display: flex;
+  gap: 1rem;
+  margin-top: 2rem;
+  margin-bottom: 1rem;
+  align-items: flex-start;
+}
+
+.modal-img {
+  width: 140px;
+  height: auto;
+  border-radius: 12px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+}
+
+.product-details h2 {
+  font-size: 1.3rem;
+  font-weight: 700;
+  color: #2e2b28;
+  margin-bottom: 0.5rem;
+}
+.product-details p {
+  color: #5c4033;
+  margin-bottom: 0.4rem;
+}
+
+/* Add-on categories */
+.addon-category-box {
+  background: rgba(255, 255, 255, 0.6);
+  border: 1px solid #e8c7cd;
+  padding: 1rem;
+  margin-bottom: 1.2rem;
+  border-radius: 12px;
+}
+
+.category-title {
+  font-size: 1rem;
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: #4a2c2a;
+}
+
+/* Add-on item row */
+.addon-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: 1px dashed #e6aab5;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: #fff;
+  transition: all 0.2s ease;
+}
+.addon-label:hover {
+  background: #ffeef2;
+  transform: translateY(-2px);
+  box-shadow: 0 3px 8px rgba(0,0,0,0.08);
+}
+
+.addon-name { font-size: 0.95rem; color: #333; }
+.addon-price { font-weight: bold; color: #006241; }
+
+/* CTA Button */
+button:not(.close-button) {
+  width: 100%;
+  background: linear-gradient(135deg, #006241, #008f63);
+  color: #fff;
+  border: none;
+  padding: 12px 16px;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 1rem;
+  transition: background 0.3s, transform 0.2s;
+}
+button:not(.close-button):hover {
+  background: linear-gradient(135deg, #005236, #007d55);
+  transform: translateY(-2px);
+}
+
+.addon-item.disabled {
+  opacity: 0.5;        /* make it look grayed out */
+  pointer-events: none; /* prevent interaction */
+}
+
+.addon-item.disabled .addon-label {
+  cursor: not-allowed;  /* show disabled cursor */
+}

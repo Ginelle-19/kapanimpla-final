@@ -1,0 +1,302 @@
+<div class="container mt-5">
+  <!-- Page Header -->
+<h2 class="products-header">Inventory Management</h2>
+
+<div class="text-end me-5 mb-5">
+  <button class="btn btn-secondary" (click)="openArchive()">Archived Products</button>
+</div>
+
+  <!-- Add New Item Card -->
+  <div class="card shadow-sm rounded-3 p-4 mb-4">
+    <h4 class="mb-3">Add New Item</h4>
+    <form (ngSubmit)="addItem()" class="row g-3 align-items-end">
+      <div class="col-md-4">
+        <label class="form-label">Item Name</label>
+        <input type="text" [(ngModel)]="newItem.item_name" name="item_name" class="form-control rounded-pill" placeholder="E.g., Coffee Beans" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Quantity</label>
+        <input type="number" [(ngModel)]="newItem.quantity" name="quantity" class="form-control rounded-pill" placeholder="0" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Unit</label>
+        <input type="text" [(ngModel)]="newItem.unit" name="unit" class="form-control rounded-pill" placeholder="g, ml, pcs" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Expiration Date</label>
+        <input type="date" [(ngModel)]="newItem.expiration_date" name="expiration_date" class="form-control rounded-pill" required>
+      </div>
+      <div class="col-md-1 d-grid">
+        <button class="btn btn-success rounded-pill" type="submit">
+          <i class="bi bi-plus-circle"></i> Add
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Inventory Table -->
+  <div class="card shadow-sm rounded-3 p-3">
+    <h5 class="mb-3">📦 Inventory List</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Unit</th>
+            <th>Expiration Date</th>
+            <th>Status</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of inventory; let i = index" class="table-row">
+            <td>
+              <input [(ngModel)]="item.item_name" (ngModelChange)="markAsEdited(i)" class="form-control rounded-pill">
+            </td>
+            <td style="width: 120px;">
+              <input 
+                [(ngModel)]="item.quantity"
+                (ngModelChange)="handleQuantityChange(item, i)" 
+                type="number"
+                min="10" 
+                class="form-control rounded-pill text-end"
+                style="max-width: 80px;" />
+            </td>
+        <td style="width: 120px;">
+          <input 
+            [(ngModel)]="item.unit"
+            (ngModelChange)="markAsEdited(i)" 
+            class="form-control rounded-pill text-center"
+            style="max-width: 80px;" />
+        </td>
+
+            <!-- <td>
+              <input type="date" [(ngModel)]="item.expiration_date" (ngModelChange)="markAsEdited(i)" class="form-control rounded-pill">
+            </td> -->
+            <td>
+              <input 
+                type="date" 
+                [ngModel]="formatDateToInput(item.expiration_date)" 
+                (ngModelChange)="item.expiration_date = $event; markAsEdited(i)" 
+                class="form-control rounded-pill">
+            </td>
+            <td>
+              <span 
+                class="badge px-3 py-2 rounded-pill"
+                [class.bg-danger]="item.status === 'Expired'"
+                [class.bg-light]="item.status === 'Out of Stock'"
+                [class.bg-dark]="item.status === 'Expiring Soon'"
+                [class.bg-warning]="item.status === 'Low On Stock'"
+                [class.bg-success]="item.status === 'In Stock'"
+              >
+                {{ item.status }}
+              </span>
+            </td>
+            <td class="text-center">
+              <button 
+                class="btn btn-primary btn-sm rounded-pill me-2 px-3"
+                (click)="updateItem(item, i)">
+                {{ item.isEdited ? 'Save' : 'Update' }}
+              </button>
+              <button 
+                class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                (click)="deleteItem(item.id)">
+                Archive
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+      <!-- <div class="pagination d-flex justify-content-around"> -->
+        <div class="pagination d-flex justify-content-between align-items-center p-2 bg-body-tertiary rounded shadow-sm">
+        <button (click)="prevPage()" [disabled]="page === 1" class="fw-bold">Previous</button>
+        <span class="fw-bold">Page {{ page }}</span>
+        <button (click)="nextPage()" [disabled]="page * limit >= totalItems" class="fw-bold">Next</button>
+      </div>
+    </div>
+  </div>
+
+<!-- SweetAlert2-Style Popup -->
+<div class="sweet-alert-overlay" *ngIf="showLowStockWarning">
+  <div class="sweet-alert-box">
+    <div class="sweet-alert-icon">⚠</div>
+    <h4 class="sweet-alert-title">Low Stock Warning</h4>
+    <p class="sweet-alert-text">
+      Quantity cannot go below <strong>10</strong>
+    </p>
+
+    <div class="sweet-alert-buttons">
+       <button class="btn btn-warning" (click)="confirmLowStock()">Ok</button>
+      <button class="btn btn-secondary" (click)="cancelLowStock()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+
+  <div class="text-end me-5 mt-5 mb-0">
+    <button class="btn btn-secondary" (click)="openAddOnArchive()">Archived Add-ons</button>
+  </div>
+    <!-- Add-Ons Management -->
+  <div class="card shadow-sm rounded-3 p-3 mt-5 mb-4">
+    <h4 class="mb-3">Add New Add-Ons</h4>
+
+    <!-- Add New Add-On -->
+    <form (ngSubmit)="addAddOn()" class="row g-3 align-items-end mb-4">
+      <div class="col-md-4">
+        <label class="form-label">Add-On Name</label>
+        <input type="text" [(ngModel)]="newAddOn.name" name="addOnName" class="form-control rounded-pill" required>
+      </div>
+      <div class="col-md-2">
+        <label class="form-label">Price</label>
+        <input type="number" [(ngModel)]="newAddOn.price" name="addOnPrice" class="form-control rounded-pill" required>
+      </div>
+      <div class="col-md-3">
+        <label class="form-label">Category</label>
+        <select [(ngModel)]="newAddOn.category_id" name="addOnCategory" class="form-control rounded-pill" required>
+          <option *ngFor="let c of categories" [value]="c.category_id">
+            {{ c.category_name }}
+          </option>
+        </select>
+      </div>
+      <div class="col-md-2 d-grid">
+        <button type="submit" class="btn btn-success rounded-pill">
+          <i class="bi bi-plus-circle"></i> Add
+        </button>
+      </div>
+    </form>
+      </div>
+
+    <!-- Add-Ons Table -->
+    <div class="card shadow-sm rounded-3 p-3">
+     <h5 class="mb-3">➕ Add-Ons List</h5>
+    <div class="table-responsive">
+      <table class="table table-hover align-middle">
+        <thead class="table-light">
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th class="text-center">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let addOn of addOns; let i = index">
+            <td>
+              <input [(ngModel)]="addOn.name" class="form-control rounded-pill">
+            </td>
+            <td style="width: 120px;">
+              <input type="number" [(ngModel)]="addOn.price" class="form-control rounded-pill text-end">
+            </td>
+            <td>
+              <select [(ngModel)]="addOn.category_id" class="form-control rounded-pill">
+                <option *ngFor="let c of categories" [value]="c.category_id">{{ c.category_name }}</option>
+              </select>
+            </td>
+            <td class="text-center">
+              <button class="btn btn-primary btn-sm rounded-pill me-2 px-3"
+                      (click)="updateAddOn(addOn, i)">
+                Save
+              </button>
+              <button class="btn btn-outline-danger btn-sm rounded-pill px-3"
+                      (click)="deleteAddOn(addOn.add_on_id)">
+                Archive
+              </button>
+            </td>
+          </tr>
+        </tbody>
+      </table>
+       <div class="pagination d-flex justify-content-between align-items-center p-2 bg-body-tertiary rounded shadow-sm">
+        <button (click)="prevPageAo()" [disabled]="page === 1" class="fw-bold">Previous</button>
+        <span class="fw-bold">Page {{ page }}</span>
+        <button (click)="nextPageAo()" [disabled]="page * limit >= totalItems" class="fw-bold">Next</button>
+      </div>
+    </div>
+    </div>
+</div>
+
+<div class="custom-modal-backdrop" *ngIf="showArchiveModal">
+  <div class="custom-modal archive-modal">
+    <h3 class="modal-title">Archived Inventory</h3>
+
+    <div class="modal-body archive-body">
+      <table class="custom-table archive-table">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Unit</th>
+            <th>Expiration Date</th>
+            <th>Restore</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of archivedItems">
+            <td>{{ item.item_name }}</td>
+            <td class="quantity">{{ item.quantity }}</td>
+            <td class="unit">{{ item.unit }}</td>
+            <td>{{ item.expiration_date | date:'MM/dd/yyyy'}}</td>
+            <td>
+              <button class="action-btn restore" (click)="restoreItem(item)">
+                Restore
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="archivedItems.length === 0">
+            <td colspan="6" class="text-center">No archived items</td> <!--  colspan fix -->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn cancel-btn" (click)="closeArchive()">Close</button>
+    </div>
+  </div>
+</div>
+
+
+<!--   add_on_id: number;   // optional for new add-ons
+  name: string;
+  price: number;
+  category_id: number;
+  category_name?: string; -->
+
+<div class="custom-modal-backdrop" *ngIf="showArchiveAddOnsModal">
+  <div class="custom-modal archive-modal">
+    <h3 class="modal-title">Archived Add-ons</h3>
+
+    <div class="modal-body archive-body">
+      <table class="custom-table archive-table">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Category</th>
+            <th>Restore</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of archivedAddOns">
+            <td>{{ item.name }}</td>
+            <td class="quantity">{{ item.price }}</td>
+            <td class="unit">{{ item.category_name }}</td>
+            <td>
+              <button class="action-btn restore" (click)="restoreAddOnItem(item)">
+                Restore
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="archivedAddOns.length === 0">
+            <td colspan="6" class="text-center">No archived items</td> <!--  colspan fix -->
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn cancel-btn" (click)="closeAddOnArchive()">Close</button>
+    </div>
+  </div>
+</div>

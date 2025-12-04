@@ -1,0 +1,100 @@
+<div class="orders-admin-container">
+<!-- Page Header -->
+<h2 class="products-header">Orders</h2>
+
+  <!-- Orders Table -->
+  <table class="orders-table">
+    <thead>
+      <tr>
+        <th>Order #</th>
+        <th>User</th>
+        <th>Date</th>
+        <th>Type</th>
+        <th>Total</th>
+        <th>Status</th>
+        <th>Actions</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let order of orders">
+        <td>{{ order.order_id }}</td>
+        <td>{{ order.user_name }}</td>
+        <td>{{ order.order_date | date: 'MM/dd/yyyy' }}</td>
+        <td>{{ order.checkout_type | titlecase }}</td>
+        <td>₱{{ order.total_price | number:'1.2-2' }}</td>
+        <td>
+          <span [ngClass]="{ 'completed': order.completed, 'pending': !order.completed }">
+            {{ order.completed ? 'Completed' : 'Pending' }}
+          </span>
+        </td>
+        <td>
+          <button (click)="openOrderDetails(order)">View Order</button>
+          <button *ngIf="!order.completed" (click)="markAsCompleted(order.order_id)">
+            Mark Completed
+          </button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="pagination d-flex justify-content-between align-items-center p-2 bg-body-tertiary rounded shadow-sm">
+        <button (click)="prevPage()" [disabled]="page === 1" class="fw-bold">Previous</button>
+        <span class="fw-bold">Page {{ page }}</span>
+        <button (click)="nextPage()" [disabled]="page * limit >= totalOrders" class="fw-bold">Next</button>
+  </div>
+
+  <!-- Order Details Modal -->
+  <div class="modal" *ngIf="selectedOrder">
+    <div class="modal-content">
+      <span class="close" (click)="closeOrderDetails()">&times;</span>
+      <h2>Order #{{ selectedOrder.order_id }}</h2>
+      <p><strong>User:</strong> {{ selectedOrder.user_name }}</p>
+      <p><strong>Date:</strong> {{ selectedOrder.order_date | date: 'MM/dd/yyyy' }}</p>
+      <p><strong>Type:</strong> {{ selectedOrder.checkout_type | titlecase }}</p>
+      <p><strong>Reference #:</strong> {{ selectedOrder.order_reference_number | titlecase }}</p>
+      <p><strong>Address:</strong> {{ selectedOrder.delivery_address | titlecase }}</p>
+      <p><strong>Phone #:</strong> {{ selectedOrder.delivery_phone | titlecase }}</p>
+      <p><strong>Status:</strong> 
+        <span [ngClass]="{ 'completed': selectedOrder.completed, 'pending': !selectedOrder.completed }">
+          {{ selectedOrder.completed ? 'Completed' : 'Pending' }}
+        </span>
+      </p>
+
+      <h3>Items</h3>
+      <div *ngFor="let item of selectedOrder.items" class="order-item">
+        <div class="item-details">
+          <div>
+            <h4>{{ item.product_name }}</h4>
+            <p>Quantity: {{ item.quantity }}</p>
+            <p>Price: ₱{{ item.price }}</p>
+          </div>
+        </div>
+
+        <div *ngIf="item.selected_addons?.length" class="addons">
+          <h5>Add-ons:</h5>
+          <ul>
+            <li *ngFor="let addon of item.selected_addons">
+              {{ addon.name }} - ₱{{ addon.price }}
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Button -->
+<button class="qr-button" (click)="openQrModal()">Change Online Payment QR</button>
+
+<!-- Modal -->
+<div class="modal" *ngIf="showQrModal">
+  <div class="modal-content">
+    <span class="close" (click)="closeQrModal()">&times;</span>
+    <h2>Current QR Code</h2>
+    <img *ngIf="qrCodeImageUrl" [src]="qrCodeImageUrl" alt="QR Code" />
+
+
+    <input type="file" (change)="onFileSelected($event)">
+    <button (click)="updateQrCode()">Update QR Code</button>
+  </div>
+</div>
+
+</div>

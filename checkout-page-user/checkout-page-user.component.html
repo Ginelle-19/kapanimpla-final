@@ -1,0 +1,137 @@
+<div class="checkout-container">
+  <div class="modal-overlay"></div>
+
+<div class="modal-content cart-modal">
+  <div class="button-container">
+    <button class="close-button" (click)="closeCheckoutModal()">X</button>
+  </div>
+
+  <h2>Order Summary</h2>
+
+  <!-- Order Summary (copied style from cart items) -->
+<div class="cart-summary">
+  <div *ngFor="let item of cartItems">
+    <div class="summary-row">
+      <div class="item-image">
+      <img [src]="'data:image/jpeg;base64,' + item.image" alt="{{ item.product_name }}" />
+    </div>
+      <strong>{{ item.product_name }}</strong> x{{ item.quantity }}
+      <span>₱{{ item.price * item.quantity }}</span>
+    </div>
+
+    <div *ngIf="item.selected_addons?.length">
+      <div *ngFor="let addon of item.selected_addons" class="summary-row addon-row">
+        <span>+ {{ addon.name }}</span>
+        <span>₱{{ addon.price * item.quantity }}</span>
+      </div>
+    </div>
+    <hr />
+  </div>
+
+  <div class="summary-row total">
+    <span>Total</span>
+    <strong>₱{{ subtotal.toFixed(2) }}</strong>
+  </div>
+  <div class="summary-row" *ngIf="isSenior">
+  <span>Senior Discount (20%)</span>
+  <strong>-₱{{ (subtotal / 0.8 * 0.2).toFixed(2) }}</strong>
+</div>
+
+</div>
+
+
+  <!-- Checkout Options -->
+  <h3>Select Checkout Method</h3>
+  <div class="checkout-options">
+    <button (click)="openModal('cash')">Cash Payment</button>
+    <button (click)="openModal('pay')">Pay Online</button>
+    <button (click)="openModal('pickup')">Pickup Order</button>
+  </div>
+
+  <!-- Popups -->
+  <!-- SAVE FOR LATER MODAL -->
+<div class="modal" *ngIf="activeModal === 'cash'">
+  <div class="modal-content">
+    <h4>Cash Payment</h4>
+    <p>This will store your order for later retrieval.</p>
+    <img *ngIf="qrCodeDataUrl" [src]="qrCodeDataUrl" alt="Order QR Code" />
+    <button (click)="placeOrder('cash')">Place Order</button>
+    <button (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- PAY ONLINE MODAL -->
+<div class="modal" *ngIf="activeModal === 'pay'">
+  <div class="modal-content">
+    <h4>Scan to Pay</h4>
+    <p>Scan the QR Code to Pay.</p>
+    <img *ngIf="qrCodeImageUrl" [src]="qrCodeImageUrl" alt="QR Code"  style="width: 200px; margin-left: auto; margin-right: auto;"/>
+    <input [(ngModel)]="order_reference_number" type="text" class="delivery-details-input" placeholder="Payment Reference #"/>
+    <small 
+      *ngIf="!order_reference_number || !order_reference_number.trim()" 
+      style="color: red;">
+      Reference number is required
+    </small>
+    <button (click)="placeOrder('pay')" [disabled]="!order_reference_number || !order_reference_number.trim()">Place Order</button>
+    <button (click)="closeModal()">Cancel</button>
+  </div>
+</div>
+
+<!-- DELIVER TO MY ADDRESS MODAL -->
+<div class="modal" *ngIf="activeModal === 'pickup'">
+  <div class="modal-content">
+    <!-- <h4>Delivery Details</h4>
+    <label class="delivery-details-label">Address:</label>
+<textarea 
+  [(ngModel)]="deliveryDetails.address" 
+  rows="3" 
+  class="delivery-details"
+  name="address"           
+  required
+  #addressField="ngModel"
+></textarea>
+<small 
+  *ngIf="addressField.invalid && addressField.touched" 
+  style="color: red;">
+  Address is required
+</small>
+   <label class="delivery-details-label">Phone:</label>
+<input 
+  [(ngModel)]="deliveryDetails.phone" 
+  type="text" 
+  class="delivery-details-input" 
+  name="phone"
+  required
+  pattern="^(?:\+63|0)9\d{9}$"
+  #phoneField="ngModel"
+/>
+
+<small *ngIf="phoneField.invalid && phoneField.touched" style="color: red;">
+  <span *ngIf="phoneField.errors?.['required']">Phone # is required</span>
+  <span *ngIf="phoneField.errors?.['pattern']">Enter a valid PH phone # (09XXXXXXXXX or +639XXXXXXXXX)</span>
+</small> -->
+ <h4>Scan to Pay</h4>
+    <p>Scan the QR Code to Pay.</p>
+    <img *ngIf="qrCodeImageUrl" [src]="qrCodeImageUrl" alt="QR Code"  style="width: 200px; margin-left: auto; margin-right: auto;"/>
+    <input [(ngModel)]="order_reference_number" type="text" class="delivery-details-input" placeholder="Payment Reference #"/>
+    <small 
+      *ngIf="!order_reference_number || !order_reference_number.trim()" 
+      style="color: red;">
+      Reference number is required
+    </small>
+    <button (click)="placeOrder('pickup')" [disabled]="!order_reference_number || !order_reference_number.trim()">Place Order</button>
+    <button (click)="closeModal()">Cancel</button>
+  </div>
+
+<!-- Disable button when invalid -->
+<!-- <button 
+  (click)="placeOrder('pickup')" 
+  [disabled]="phoneField.invalid || addressField.invalid">
+  Place Order
+</button>
+<button (click)="closeModal()">Cancel</button> -->
+
+  </div>
+</div>
+
+</div>

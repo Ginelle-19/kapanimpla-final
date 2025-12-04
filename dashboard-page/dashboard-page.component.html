@@ -1,0 +1,356 @@
+
+<!-- Promo Panel (render only when config exists) -->
+<div class="user-profile-fixed" *ngIf="isRegularUser">      
+<div class="user-profile-dropdown">
+        <button class="user-icon-btn" (click)="toggleUserPanel()">
+          <fa-icon [icon]="faUser"></fa-icon>
+        </button>
+
+        <!-- User Info Panel -->
+        <div *ngIf="showUserPanel" class="user-panel">
+          <!-- existing content... -->
+        <h5 class="mb-3">👤 User Information</h5>
+
+          <div class="mb-2">
+            <strong>Name:</strong>
+            <span *ngIf="!isEditing"> {{ user.first_name }} {{ user.last_name}}</span>
+            <input
+              *ngIf="isEditing"
+              [(ngModel)]="editableUser.first_name"
+              type="text"
+              class="form-control"
+            />
+            <input
+              *ngIf="isEditing"
+              [(ngModel)]="editableUser.last_name"
+              type="text"
+              class="form-control mt-2"
+            />
+          </div>
+
+          <div class="mb-2">
+            <strong>Address:</strong>
+            <span> {{ user.address }}</span>
+            <!-- <input
+              *ngIf="isEditing"
+              [(ngModel)]="editableUser.address"
+              type="text"
+              class="form-control"
+            /> -->
+          </div>
+
+          <div class="mb-2">
+            <strong>Username:</strong>
+            <span *ngIf="!isEditing"> {{ user.username }}</span>
+            <input
+              *ngIf="isEditing"
+              [(ngModel)]="editableUser.username"
+              type="text"
+              class="form-control"
+            />
+          </div>
+
+         <div class="mb-3">
+            <strong *ngIf="isEditing">Change Password:</strong>
+
+            <!-- Current Password -->
+            <input
+              *ngIf="isEditing"
+              [(ngModel)]="editableUser.password"
+              type="text"
+              class="form-control"
+              placeholder="Enter new password"
+            />
+
+            <!-- Confirm Password -->
+            <input
+              *ngIf="isEditing"
+              [(ngModel)]="confirmPassword"
+              type="text"
+              class="form-control mt-2"
+              placeholder="Confirm password"
+            />
+
+            <!-- Password match error -->
+           <!-- Password match error -->
+          <small
+            *ngIf="isEditing 
+                  && confirmPassword.length > 0 
+                  && editableUser.password !== confirmPassword"
+            class="text-danger"
+          >
+            Passwords do not match.
+          </small>
+
+          <!-- Password match success -->
+          <small
+            *ngIf="isEditing 
+                  && confirmPassword.length > 0 
+                  && editableUser.password === confirmPassword"
+            class="text-success"
+          >
+            ✓ Passwords match.
+          </small>
+
+          </div>
+
+
+          <div class="d-flex justify-content-between">
+            <button
+              *ngIf="!isEditing"
+              class="btn btn-outline-secondary btn-sm"
+              (click)="startEditing()"
+            >
+              Edit
+            </button>
+            <button
+              *ngIf="isEditing"
+              class="btn btn-success btn-sm"
+              (click)="updateUser()"
+            >
+              Save
+            </button>
+            <button
+              *ngIf="isEditing"
+              class="btn btn-danger btn-sm"
+              (click)="cancelEditing()"
+            >
+              Cancel
+            </button>
+          </div>
+
+          <hr />
+        <hr />
+
+          <button
+            *ngIf="isRegularUser && !user.senior_citizen && !user.senior_application_pending"
+            class="btn btn-warning btn-sm w-100"
+            (click)="openSeniorModal()"
+          >
+            🧓 Apply for Senior/PWD Privilege
+          </button>
+
+
+
+    <p
+      *ngIf="user.senior_application_pending"
+      class="text-center text-muted mt-2"
+    >
+       Senior application pending approval
+    </p>
+
+    <p
+      *ngIf="user.senior_citizen"
+      class="text-center text-success mt-2"
+    >
+      🏅 Senior Citizen/PWD (Verified)
+    </p>
+  </div>
+      </div>
+      </div> 
+<button *ngIf="!loggedIn" class="order-btn mb-3" (click)="backToLogin()">Back to Login</button>
+
+ <div class="main-container">
+<div *ngIf="dashboardConfig">
+  <div class="promo-panel mb-3" 
+     [class.hidden]="!dashboardConfig.show_promo_panel">
+    <div class="promo-content d-flex justify-content-between align-items-center">
+      <div>
+        <h2 class="promo-title" *ngIf="!isEditingPromo || isRegularUser">
+          {{ dashboardConfig.panel_header }}
+        </h2>
+        <input *ngIf="!isRegularUser && isEditingPromo" [(ngModel)]="dashboardConfig.panel_header"
+               class="form-control mb-2" />
+
+        <p class="promo-text" *ngIf="!isEditingPromo || isRegularUser">
+          {{ dashboardConfig.panel_description }}
+        </p>
+        <textarea *ngIf="!isRegularUser && isEditingPromo" [(ngModel)]="dashboardConfig.panel_description"
+                  class="form-control"></textarea>
+      </div>
+    </div>
+
+    <div class="products-grid">
+      <div *ngFor="let products of specialProducts" class="product-card" [class.disabled]="products.soft_delete">
+        <img
+          [src]="'data:image/jpeg;base64,' + products.image"
+          alt="{{ products.product_name }}"
+        />
+        <h3 class="product-name">{{ products.product_name }}</h3>
+        <p class="product-price">₱{{ products.price | number: '1.2-2' }}</p>
+        <!-- <button class="order-btn" (click)="goToOrderPage()" [disabled]="products.soft_delete">Order Now</button> -->
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Admin/Manager Controls -->
+  <div *ngIf="!isRegularUser && loggedIn" class="promo-toggle text-end mb-3">
+    <div class="form-check form-switch promo-switch">
+      <input 
+        class="form-check-input me-2" 
+        type="checkbox" 
+        id="promoPanelSwitch"
+        [checked]="dashboardConfig.show_promo_panel"
+        (change)="togglePromoPanel()" />
+
+      <button *ngIf="!isEditingPromo" class="btn btn-outline-secondary btn-sm" (click)="isEditingPromo = true">
+        Edit Text
+      </button>
+
+      <button *ngIf="isEditingPromo" class="btn btn-success btn-sm me-2" (click)="savePromoConfig()">
+        Save
+      </button>
+      <button *ngIf="isEditingPromo" class="btn btn-danger btn-sm" (click)="isEditingPromo = false">
+        Cancel
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div class="dashboard-container">
+  <!-- Header -->
+  <div class="header d-flex justify-content-between align-items-center mb-3">
+    <h1 class="dashboard-title"><strong class="fw-bold">SILUNG</strong> Menu</h1>
+    <div class="d-flex align-items-center">
+      <!-- User Icon -->
+    <!-- User Icon - ONLY FOR NORMAL USERS -->
+
+</div>
+
+
+    </div>
+<div class="category-filter d-flex flex-row flex-wrap justify-content-between mb-3">
+  <button
+    class="btn btn-outline-primary flex-fill mx-1 my-1"
+    [class.active]="!selectedCategory"
+    (click)="selectCategory()">
+    All
+  </button>
+
+  <button
+    *ngFor="let cat of categories"
+    class="btn btn-outline-primary flex-fill mx-1 my-1"
+    [class.active]="selectedCategory === cat.category_id"
+    (click)="selectCategory(cat.category_id)">
+    {{ cat.category_name }}
+  </button>
+</div>
+
+
+  <!-- Products Section -->
+  <div class="products-grid">
+    <div *ngFor="let product of products" class="product-card"  [class.disabled]="product.soft_delete">
+      <img
+        [src]="'data:image/jpeg;base64,' + product.image"
+        alt="{{ product.product_name }}"
+      />
+      <h3 class="product-name">{{ product.product_name }}</h3>
+      <p class="product-price">₱{{ product.price | number: '1.2-2' }}</p>
+      <!-- <button class="order-btn" (click)="goToOrderPage()" [disabled]="product.soft_delete">Order Now</button> -->
+    </div>
+  </div>
+</div>
+
+<!-- Custom Modal -->
+<!-- <div class="custom-modal-backdrop" *ngIf="showSeniorModal">
+  <div class="custom-modal">
+    <div class="modal-header d-flex justify-content-between align-items-center">
+      <h5 class="m-0">Enter Senior Citizen/PWD ID Number</h5>
+      <button (click)="closeSeniorModal()" class="btn-close">&times;</button>
+    </div>
+
+    <div class="modal-body mt-3">
+      <label for="idUpload" class="form-label">Upload your ID:</label>
+      <input type="file" id="idUpload" class="form-control mb-3" (change)="onFileSelected($event)" />
+
+      <img
+        *ngIf="imagePreview"
+        [src]="imagePreview"
+        alt="ID Preview"
+        class="img-fluid rounded"
+        style="max-height: 200px"
+      />
+    </div>
+
+    <div class="modal-footer d-flex justify-content-end mt-3">
+      <button class="btn btn-secondary me-2" (click)="closeSeniorModal()">Cancel</button>
+      <button class="btn btn-primary" (click)="submitSeniorApplication()" [disabled]="!selectedFile">
+        Submit
+      </button>
+    </div>
+  </div>
+</div>
+</div> -->
+
+<!-- Custom Modal -->
+<div class="custom-modal-backdrop" *ngIf="showSeniorModal">
+  <div class="custom-modal">
+    <div class="modal-header d-flex justify-content-between align-items-center">
+      <h5 class="m-0">Enter Senior Citizen/PWD ID Number</h5>
+      <button (click)="closeSeniorModal()" class="btn-close">&times;</button>
+    </div>
+
+    <div class="modal-body mt-3">
+      <label for="idNumber" class="form-label">ID Number:</label>
+      <input 
+        type="text" 
+        id="idNumber" 
+        class="form-control mb-3" 
+        [(ngModel)]="seniorIdNumber" 
+        placeholder="Enter your ID number"
+      />
+    </div>
+
+    <div class="modal-footer d-flex justify-content-end mt-3">
+      <button class="btn btn-secondary me-2" (click)="closeSeniorModal()">Cancel</button>
+      <button class="btn btn-primary" (click)="submitSeniorApplication()" [disabled]="!seniorIdNumber">
+        Submit
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<div 
+  class="toast-container position-fixed top-0 end-0 p-3" 
+  style="z-index: 1050;" 
+  *ngIf="showNotification && !isRegularUser && loggedIn"
+>
+  <div class="toast show custom-toast border-0 shadow">
+    <div class="toast-header">
+      <strong class="me-auto">⚠ Expiring/Low Stock Items</strong>
+      <button type="button" class="btn-close" (click)="showNotification = false"></button>
+    </div>
+    <div class="toast-body">
+      <table class="table table-sm table-borderless mb-0">
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Quantity</th>
+            <th>Status</th>
+            <th>Expiration Date</th>
+            <th>Days Left</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of expiringItems">
+            <td>{{ item.item_name }}</td>
+            <td>{{ item.quantity }}</td>
+            <td>{{ item.status }}</td>
+            <td>{{ formatDateToInput(item.expiration_date) }}</td>
+            <td>{{ getDaysUntil(item.expiration_date) }} days</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+
+
+
+
+
+

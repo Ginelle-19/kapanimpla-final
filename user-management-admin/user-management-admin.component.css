@@ -1,0 +1,247 @@
+/* Header text */
+.products-header {
+  font-size: 2rem;
+  font-weight: 700;
+  margin: 1.5rem 1.5rem 0.5rem;
+  color: #2d3748;
+}
+
+/* Modal styling */
+.custom-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1050;
+}
+
+.custom-modal {
+  background: #fff;
+  padding: 2rem;
+  width: 100%;
+  max-width: 500px;
+  border-radius: 12px;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+.modal-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #333;
+}
+
+.form-control,
+.form-select {
+  border-radius: 0.5rem;
+  border: 1px solid #ced4da;
+}
+
+.form-control:focus,
+.form-select:focus {
+  box-shadow: 0 0 0 0.2rem rgba(0, 123, 255, 0.25);
+  border-color: #80bdff;
+}
+
+.modal-buttons button {
+  min-width: 100px;
+}
+
+.add-btn {
+  font-size: 1rem;
+  padding: 0.5rem 1rem;
+  border-radius: 50px;
+}
+
+.table {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  vertical-align: middle;
+}
+
+.table thead th {
+  background-color: #006241 !important; /* coffee green */
+  color: white; /* make text stand out */
+}
+
+.table-hover tbody tr:hover {
+  background-color: #f1f3f5;
+}
+
+.btn-sm i {
+  vertical-align: middle;
+}
+
+.cancel-btn {
+  background: #f1f1f1;
+  color: #333;
+  padding: 8px 16px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.cancel-btn:hover {
+  background: #e0e0e0;
+}
+
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1050;
+}
+
+.modal-content {
+  position: relative;
+  background-color: #fff;
+  padding: 1rem;
+  width: 420px;
+  max-width: 95%;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+  text-align: center;
+}
+
+.modal-close {
+  position: absolute;
+  top: 8px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  font-size: 1.5rem;
+  color: #333;
+  cursor: pointer;
+}
+
+.img-fluid {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  margin-top: 12px;
+}
+
+/* Archive Table */
+.archive-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.archive-table th,
+.archive-table td {
+  padding: 12px 15px;
+  text-align: left;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.archive-table td.quantity,
+.archive-table td.unit {
+  white-space: nowrap;
+}
+
+/* Table Header */
+.archive-table th {
+  background: #006241; /* Starbucks green */
+  color: #fff;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+}
+
+/* Hover effect */
+.archive-table tr:hover {
+  background-color: #f1f3f5;
+}
+
+/* Restore Button */
+.archive-table .action-btn.restore {
+  color: #006241;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.archive-table .action-btn.restore:hover {
+  background: #218838;
+  color: #fff;
+}
+
+/* ARCHIVE MODAL FIX */
+.custom-modal.archive-modal {
+  background: #fff;
+  padding: 1.5rem;
+  width: 90%;
+  max-width: 800px; /*  keep it centered and not too wide */
+  max-height: 80vh; /*  prevents full-page height */
+  border-radius: 12px;
+  overflow: hidden; /*  prevents the whole modal from overflowing */
+  display: flex;
+  flex-direction: column;
+  animation: fadeIn 0.3s ease-in-out;
+}
+
+/* Scrollable table body */
+.archive-body {
+  flex: 1; /* allow it to fill remaining space */
+  overflow-y: auto; /*  scrollable if content is long */
+  margin-top: 1rem;
+  max-height: 60vh; /*  limit the visible height */
+}
+
+/* Optional: keep the header fixed */
+.archive-table thead th {
+  position: sticky;
+  top: 0;
+  background-color: #006241;
+  color: #fff;
+  z-index: 10;
+}
+
+/* Nice scrollbar styling (optional) */
+.archive-body::-webkit-scrollbar {
+  width: 8px;
+}
+
+.archive-body::-webkit-scrollbar-thumb {
+  background: #aaa;
+  border-radius: 8px;
+}
+
+.archive-body::-webkit-scrollbar-thumb:hover {
+  background: #777;
+}
+
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10%);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

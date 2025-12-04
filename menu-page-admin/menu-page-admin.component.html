@@ -1,0 +1,216 @@
+<!-- Page Header -->
+<h2 class="products-header">Menu Management</h2>
+
+<div class="add-item-container text-end me-5">
+  <button class="add-btn" (click)="showModal = true">+ ADD ITEM</button>
+</div>
+
+<div class="text-end me-5">
+  <button class="btn btn-secondary" (click)="openArchive()">Archived Products</button>
+</div>
+
+
+<!-- Modal -->
+<div class="custom-modal-backdrop" *ngIf="showModal">
+  <div class="custom-modal">
+    <h3 class="modal-title">{{ isEditing ? 'Edit Item' : 'Add New Item' }}</h3>
+
+    <div class="modal-body">
+      <input
+        type="text"
+        [(ngModel)]="newItem.product_name"
+        placeholder="Product Name"
+        class="form-control"
+        required
+        minlength="2"
+      />
+      <input
+        type="text"
+        [(ngModel)]="newItem.description"
+        placeholder="Description"
+        class="form-control"
+        required
+        minlength="5"
+      />
+      <input
+        type="number"
+        [(ngModel)]="newItem.price"
+        placeholder="Price"
+        class="form-control"
+        required
+        min="1"
+        step="0.01"
+      />
+      <select
+        [(ngModel)]="newItem.category_id"
+        class="form-control"
+        required
+      >
+        <option value="" disabled selected>Select Category</option>
+        <option *ngFor="let cat of categories" [value]="cat.category_id">
+          {{ cat.category_name }}
+        </option>
+      </select>
+      <input
+        type="file"
+        accept="image/*"
+        (change)="onFileSelected($event)"
+        class="form-control file-input"
+        required
+      />
+
+      <input
+          type="checkbox"
+          class="form-check-input"
+          [(ngModel)]="newItem.is_special_promo"
+          id="specialPromoCheck"
+        />
+        <label class="form-check-label" for="specialPromoCheck">
+          Special Promo Item
+        </label>
+    </div>
+
+    <div class="modal-buttons">
+      <button
+        class="btn save-btn"
+        (click)="isEditing ? updateItem() : addItem()"
+      >
+        {{ isEditing ? 'Update' : 'Save' }}
+      </button>
+      <button class="btn cancel-btn" (click)="cancelModal()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+
+<!-- Table -->
+<div class="container mt-4">
+  <div class="table-container">
+    <table class="custom-table">
+      <thead>
+        <tr>
+          <th>Product</th>
+          <th>Description</th>
+          <th>Price</th>
+          <th>Image</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let item of menuItems">
+          <td>{{ item.product_name }}</td>
+          <td>{{ item.description }}</td>
+          <td>₱{{ item.price}}.00</td>
+          <td>
+            <img
+              *ngIf="item.image"
+              [src]="'data:image/jpeg;base64,' + item.image"
+              alt="Product Image"
+              class="product-image"
+            />
+          </td>
+          <td>
+            <button class="action-btn edit" (click)="editItem(item)">Edit</button>
+            <button class="action-btn delete" (click)="deleteItem(item)">Archive</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+     <div class="pagination d-flex justify-content-between align-items-center p-2 bg-body-tertiary rounded shadow-sm">
+        <button (click)="prevPage()" [disabled]="page === 1" class="fw-bold">Previous</button>
+        <span class="fw-bold">Page {{ page }}</span>
+        <button (click)="nextPage()" [disabled]="page * limit >= totalItems" class="fw-bold">Next</button>
+    </div>
+  </div>
+</div>
+
+<!-- Archive Modal -->
+<!-- <div class="custom-modal-backdrop" *ngIf="showArchiveModal">
+  <div class="custom-modal" style="width: 50vw;">
+    <h3 class="modal-title">Archived Products</h3>
+
+    <div class="modal-body">
+      <table class="custom-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Description</th>
+            <th>Image</th>
+            <th>Restore</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of archivedItems">
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.description }}</td>
+            <td>
+              <img *ngIf="item.image"
+                   [src]="'data:image/jpeg;base64,' + item.image"
+                   class="product-image"
+                   alt="Archived Image"/>
+            </td>
+            <td>
+              <button class="action-btn restore" (click)="restoreItem(item)">
+                Restore
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="archivedItems.length === 0">
+            <td colspan="4" class="text-center">No archived products</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn cancel-btn" (click)="closeArchive()">Close</button>
+    </div>
+  </div>
+</div> -->
+<!-- Archive Modal -->
+<div class="custom-modal-backdrop" *ngIf="showArchiveModal">
+  <div class="custom-modal archive-modal"> <!-- 👈 added archive-modal -->
+    <h3 class="modal-title">Archived Products</h3>
+
+    <div class="modal-body archive-body">
+      <table class="custom-table archive-table">
+        <thead>
+          <tr>
+            <th>Product</th>
+            <th>Description</th>
+            <th>Price</th>
+            <th>Image</th>
+            <th>Restore</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let item of archivedItems">
+            <td>{{ item.product_name }}</td>
+            <td>{{ item.description }}</td>
+            <td>₱{{ item.price }}</td>
+            <td>
+              <img *ngIf="item.image"
+                   [src]="'data:image/jpeg;base64,' + item.image"
+                   class="product-image"
+                   alt="Archived Image"/>
+            </td>
+            <td>
+              <button class="action-btn restore" (click)="restoreItem(item)">
+                Restore
+              </button>
+            </td>
+          </tr>
+          <tr *ngIf="archivedItems.length === 0">
+            <td colspan="4" class="text-center">No archived products</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="modal-buttons">
+      <button class="btn cancel-btn" (click)="closeArchive()">Close</button>
+    </div>
+  </div>
+</div>
+
+
